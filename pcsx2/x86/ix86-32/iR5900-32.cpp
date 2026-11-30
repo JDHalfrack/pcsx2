@@ -91,7 +91,7 @@ eeProfiler EE::Profiler;
 static RecompiledCodeReserve* recMem = NULL;
 static u8* recRAMCopy = NULL;
 static u8* recLutReserve_RAM = NULL;
-static const size_t recLutSize = (Ps2MemSize::MainRam + Ps2MemSize::Rom + Ps2MemSize::Rom1 + Ps2MemSize::Rom2) * wordsize / 4;
+static const size_t recLutSize = (Ps2MemSize::TotalRam + Ps2MemSize::Rom + Ps2MemSize::Rom1 + Ps2MemSize::Rom2) * wordsize / 4;
 
 static BASEBLOCK* recRAM = NULL; // and the ptr to the blocks here
 static BASEBLOCK* recROM = NULL; // and here
@@ -542,7 +542,7 @@ static void recAlloc()
 {
 	if (!recRAMCopy)
 	{
-		recRAMCopy = (u8*)_aligned_malloc(Ps2MemSize::MainRam, 4096);
+		recRAMCopy = (u8*)_aligned_malloc(Ps2MemSize::TotalRam, 4096);
 	}
 
 	if (!recRAM)
@@ -552,7 +552,7 @@ static void recAlloc()
 
 	BASEBLOCK* basepos = (BASEBLOCK*)recLutReserve_RAM;
 	recRAM = basepos;
-	basepos += (Ps2MemSize::MainRam / 4);
+	basepos += (Ps2MemSize::TotalRam / 4);
 	recROM = basepos;
 	basepos += (Ps2MemSize::Rom / 4);
 	recROM1 = basepos;
@@ -563,7 +563,7 @@ static void recAlloc()
 	for (int i = 0; i < 0x10000; i++)
 		recLUT_SetPage(recLUT, 0, 0, 0, i, 0);
 
-	for (int i = 0x0000; i < (int)(Ps2MemSize::MainRam / 0x10000); i++)
+	for (int i = 0x0000; i < (int)(Ps2MemSize::TotalRam / 0x10000); i++)
 	{
 		recLUT_SetPage(recLUT, hwLUT, recRAM, 0x0000, i, i);
 		recLUT_SetPage(recLUT, hwLUT, recRAM, 0x2000, i, i);
@@ -609,8 +609,8 @@ static void recAlloc()
 	_DynGen_Dispatchers();
 }
 
-alignas(16) static u16 manual_page[Ps2MemSize::MainRam >> 12];
-alignas(16) static u8 manual_counter[Ps2MemSize::MainRam >> 12];
+alignas(16) static u16 manual_page[Ps2MemSize::TotalRam >> 12];
+alignas(16) static u8 manual_counter[Ps2MemSize::TotalRam >> 12];
 
 ////////////////////////////////////////////////////
 static void recResetRaw()
@@ -629,7 +629,7 @@ static void recResetRaw()
 
 	recMem->Reset();
 	ClearRecLUT((BASEBLOCK*)recLutReserve_RAM, recLutSize);
-	memset(recRAMCopy, 0, Ps2MemSize::MainRam);
+	memset(recRAMCopy, 0, Ps2MemSize::TotalRam);
 
 	maxrecmem = 0;
 
@@ -2592,7 +2592,7 @@ StartRecomp:
 	pxAssert((pc - startpc) >> 2 <= 0xffff);
 	s_pCurBlockEx->size = (pc - startpc) >> 2;
 
-	if (HWADDR(pc) <= Ps2MemSize::MainRam)
+	if (HWADDR(pc) <= Ps2MemSize::TotalRam)
 	{
 		BASEBLOCKEX* oldBlock;
 		int i;
