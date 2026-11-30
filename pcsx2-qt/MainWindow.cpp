@@ -2156,7 +2156,7 @@ void MainWindow::onUpdateCheckComplete()
 
 void MainWindow::startupUpdateCheck()
 {
-	if (!Host::GetBaseBoolSettingValue("AutoUpdater", "CheckAtStartup", true))
+	if (!Host::GetBaseBoolSettingValue("AutoUpdater", "CheckAtStartup", false))
 		return;
 
 	checkForUpdates(false, false);

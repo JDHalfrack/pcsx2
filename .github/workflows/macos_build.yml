@@ -271,6 +271,9 @@ jobs:
           test "$(uname -m)" = arm64
           lipo -verify_arch arm64 ARMSX2.app/Contents/MacOS/ARMSX2
 
+      - name: Verify NEXT startup, defaults, and ARM64 dependencies
+        run: python3 .github/workflows/scripts/macos/verify-next.py
+
       - name: Zip Build Artifacts
         run: |
           TAG="$(git tag --points-at HEAD)"

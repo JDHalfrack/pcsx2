@@ -3,6 +3,7 @@ Based on ARMSX2 https://github.com/ARMSX2/ARMSX2
 Upstream revision: c727c2d13c973a8144cf5abfb553b060d0c90d01
 
 Custom changes: 128 MB EE / 8 MB IOP extended memory enabled by default;
+automatic upstream update checks disabled by default;
 macOS settings stored in ~/Library/Application Support/ARMSX2-NCAA-NEXT;
 regression test executes/recompiles code at NEXT ELF addresses 0x05FC0000,
 0x05FEA000 and 0x06100000. Original ARMSX2 copyright and licenses apply.
