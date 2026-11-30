@@ -1,0 +1,12 @@
+name: NCAA NEXT Apple Silicon Build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apple_silicon:
+    uses: ./.github/workflows/macos_build.yml
+    with:
+      jobName: NCAA NEXT native Apple Silicon
+      artifactPrefixName: NCAA_NEXT_ARMSX2_macOS_AppleSilicon
+      sign_and_notarize: false
