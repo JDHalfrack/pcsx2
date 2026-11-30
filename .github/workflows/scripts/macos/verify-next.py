@@ -15,5 +15,5 @@ for path in Path("ARMSX2.app").rglob("*"):
         with path.open("rb") as f:
             magic = f.read(4)
         if magic in (b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe", b"\xca\xfe\xba\xbf"):
-            subprocess.run(["lipo", "-verify_arch", "arm64", str(path)], check=True)
+            subprocess.run(["lipo", str(path), "-verify_arch", "arm64"], check=True)
 print("PASS: every Mach-O executable/library contains ARM64")

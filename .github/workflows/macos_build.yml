@@ -113,6 +113,13 @@ jobs:
         run: |
           .github/workflows/scripts/macos/build-dependencies-universal.sh "$HOME/deps"
 
+      - name: Save freshly built dependencies immediately
+        if: steps.cache-deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/deps
+          key: ${{ steps.cache-deps.outputs.cache-primary-key }}
+
       - name: Download patches
         run: |
           cd bin/resources
@@ -269,7 +276,7 @@ jobs:
           codesign --verify --deep --strict --verbose=2 ARMSX2.app
           file ARMSX2.app/Contents/MacOS/*
           test "$(uname -m)" = arm64
-          lipo -verify_arch arm64 ARMSX2.app/Contents/MacOS/ARMSX2
+          lipo ARMSX2.app/Contents/MacOS/ARMSX2 -verify_arch arm64
 
       - name: Verify NEXT startup, defaults, and ARM64 dependencies
         run: python3 .github/workflows/scripts/macos/verify-next.py
