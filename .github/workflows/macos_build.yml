@@ -118,7 +118,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: ~/deps
-          key: ${{ steps.cache-deps.outputs.cache-primary-key }}
+          key: ${{ inputs.os }} arm64 deps ${{ hashFiles('.github/workflows/scripts/macos/*', '.github/workflows/scripts/common/*.patch') }}
 
       - name: Download patches
         run: |
